@@ -20,26 +20,55 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SEO_TITLE = "Yoga in Rawai, Phuket | Yoga By Niti";
+
+const SEO_DESCRIPTION =
+  "Join yoga classes in Rawai, Phuket at Yoga By Niti. Explore classes for beginners and experienced practitioners, plus wholesome food from our kitchen.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+
   title: {
-    default: "Yoga By Niti | Yoga Studio & Wholesome Kitchen",
+    default: SEO_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
+
+  description: SEO_DESCRIPTION,
+
+  keywords: [
+    "Yoga By Niti",
+    "yoga rawai",
+    "yoga rawai phuket",
+    "yoga phuket",
+    "yoga classes in Rawai",
+    "yoga classes in Phuket",
+    "yoga studio Phuket",
+    "yoga for beginners",
+    "โยคะ ภูเก็ต",
+    "โยคะ ราไวย์",
+  ],
+
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_GB",
-    title: SITE_NAME,
-    description: DEFAULT_DESCRIPTION,
-    images: ["/opengraph-image"],
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    images: [
+      {
+        url: "/opengraph-image",
+        alt: "Yoga By Niti — Yoga Studio in Rawai, Phuket",
+      },
+    ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: SITE_NAME,
-    description: DEFAULT_DESCRIPTION,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     images: ["/opengraph-image"],
   },
+
   icons: {
     icon: [
       {
@@ -48,20 +77,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-  description:
-    "Practice yoga at Yoga By Niti, with classes for beginners and experienced practitioners, plus wholesome food made with carefully selected ingredients.",
-  keywords: [
-    "Yoga classes",
-    "Healthy restaurant",
-    "Yoga Studio",
-    "Wholesome food",
-    "Yoga for beginners",
-    "yoga by niti",
-    "yoga near me",
-    "yoga rawai",
-    "yoga phuket",
-    "pilates rawai",
-  ],
 };
 
 export default async function RootLayout({
