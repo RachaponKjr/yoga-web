@@ -129,7 +129,7 @@ export default function Navbar() {
             className="flex shrink-0 items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#687552]"
           >
             <Image
-              src="/tlogo.png"
+              src="/logo.png"
               alt="Yoga By Niti"
               width={88}
               height={68}

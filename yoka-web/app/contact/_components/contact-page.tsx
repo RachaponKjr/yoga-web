@@ -48,13 +48,13 @@ const ContactPage = () => {
                   >
                     +66 61 175 4399
                   </a>
-                  <br />
+                  {/* <br />
                   <a
                     href="tel:+66994494951"
                     className="hover:text-white hover:underline underline-offset-4"
                   >
                     +66 99 449 4951
-                  </a>
+                  </a> */}
                 </p>
               </div>
             </div>
@@ -88,7 +88,7 @@ const ContactPage = () => {
               <div className="flex flex-col gap-1">
                 <h3 className="text-xs font-normal text-[#f4f3e8]">Visit Us</h3>
                 <p className="text-sm font-normal text-[#c4cbb9] leading-7">
-                  39/6 Moo 1, Rawai
+                  86 Moo 1, Soi Naka - Nai Ra, Rawai
                   <br />
                   Mueang Phuket 83130
                 </p>
@@ -100,7 +100,7 @@ const ContactPage = () => {
           <div className="relative w-full h-48 rounded-sm overflow-hidden border border-[#68765a] mt-auto">
             <iframe
               title="Yoga By Niti studio location in Rawai, Phuket"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.80375258081!2d98.32157788483991!3d7.791349598877547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30502f5295ff53db%3A0xda161d49bc788348!2sYoga%20by%20Niti!5e0!3m2!1sth!2sth!4v1769008361859!5m2!1sth!2sth"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4169.304858048394!2d98.3200239!3d7.7772387999999975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3050292de3a967d3%3A0x4915e36eaa268f2!2sKa-Yee%20Village%20Rawai%20Phuket!5e1!3m2!1sth!2sth!4v1796097043843!5m2!1sth!2sth"
               width="600"
               height="450"
               style={{ border: "0" }}

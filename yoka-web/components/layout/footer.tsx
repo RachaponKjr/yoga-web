@@ -33,9 +33,9 @@ export default function Footer() {
               className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7debc]"
             >
               <Image
-                src="/tlogo.png"
+                src="/flogo.png"
                 alt="Yoga By Niti"
-                width={150}
+                width={120}
                 height={140}
                 className="scale-125 object-contain"
               />
@@ -115,12 +115,7 @@ export default function Footer() {
                   >
                     +66 61 175 4399
                   </a>
-                  <a
-                    href="tel:+66994494951"
-                    className={`block w-fit ${linkStyle}`}
-                  >
-                    +66 99 449 4951
-                  </a>
+
                   <p className="mt-1 text-[10px] text-[#a7b39b]">
                     Call us · 09:00 – 21:00
                   </p>
@@ -141,7 +136,7 @@ export default function Footer() {
             </h3>
             <address className="space-y-5 text-xs leading-7 not-italic">
               <p>
-                39/6 Moo 1, Rawai
+                86 Moo 1, Soi Naka - Nai Ra, Rawai
                 <br />
                 Mueang Phuket 83130
               </p>
@@ -151,12 +146,6 @@ export default function Footer() {
                   className={`block w-fit ${linkStyle}`}
                 >
                   +66 61 175 4399
-                </a>
-                <a
-                  href="tel:+66994494951"
-                  className={`block w-fit ${linkStyle}`}
-                >
-                  +66 99 449 4951
                 </a>
                 <p className="mt-1 text-[10px] text-[#a7b39b]">
                   Call us · 09:00 – 21:00
@@ -178,7 +167,7 @@ export default function Footer() {
             <div className="overflow-hidden rounded-sm border border-[#657158] bg-[#e5e8db]">
               <iframe
                 title="Yoga By Niti studio location in Rawai, Phuket"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.80375258081!2d98.32157788483991!3d7.791349598877547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30502f5295ff53db%3A0xda161d49bc788348!2sYoga%20by%20Niti!5e0!3m2!1sth!2sth!4v1769008361859!5m2!1sth!2sth"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4169.304858048394!2d98.3200239!3d7.7772387999999975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3050292de3a967d3%3A0x4915e36eaa268f2!2sKa-Yee%20Village%20Rawai%20Phuket!5e1!3m2!1sth!2sth!4v1796097043843!5m2!1sth!2sth"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-[180px] w-full border-0 opacity-85 saturate-50 transition-[filter,opacity] hover:opacity-100 hover:saturate-100 motion-reduce:transition-none"
