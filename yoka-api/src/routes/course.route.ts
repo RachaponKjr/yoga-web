@@ -23,15 +23,16 @@ import {
 import { createUploader } from "../middlewares/upload.middleware";
 
 const router = Router();
+const uploadCourseImages = createUploader("courses").fields([
+    { name: "course_poster", maxCount: 1 }, // รับ 1 รูป
+    { name: "image_course", maxCount: 10 }, // รับได้สูงสุด 10 รูป
+  ]);
 
 router.post(
   "/create",
   authMiddleware,
   restrictTo("Admin", "Instructor"),
-  createUploader("courses").fields([
-    { name: "course_poster", maxCount: 1 }, // รับ 1 รูป
-    { name: "image_course", maxCount: 10 }, // รับได้สูงสุด 10 รูป
-  ]),
+  uploadCourseImages,
   createCourseController,
 );
 router.post(
@@ -90,6 +91,7 @@ router.patch(
   "/update/:id",
   authMiddleware,
   restrictTo("Admin", "Instructor"),
+  uploadCourseImages,
   updateCourseController,
 );
 router.delete(

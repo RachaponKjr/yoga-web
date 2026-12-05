@@ -89,7 +89,9 @@ export const courseService = {
   },
 
   updateCourse: async (course: FormData, id: string) => {
-    const response = await http.patch(`/course/update/${id}`, course);
+    const response = await http.patch(`/course/update/${id}`, course, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
     return response.data;
   },
 
