@@ -44,7 +44,7 @@ const Page = () => {
                 </div>
                 <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif font-normal tracking-[-0.025em] text-[#30372c] leading-[1.1]">
                   Welcome to <br />
-                  <span className="text-[#7d8867]">Yoga by Niti</span>
+                  <span className="text-[#7d8867]">Baan Karuna</span>
                 </h2>
               </div>
               <p className="text-sm md:text-base text-[#73766b] leading-[1.9] font-normal">

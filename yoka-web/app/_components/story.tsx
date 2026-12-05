@@ -4,7 +4,7 @@ import avatar from "@/assets/images/avatar/avatar.jpg";
 
 const Story = () => {
   return (
-    <section className="relative py-0 md:pb-12 overflow-hidden ">
+    <section className="relative pb-12 md:pb-24 overflow-hidden ">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           {/* ส่วนรูปภาพ (Image Section) */}
@@ -67,7 +67,9 @@ const Story = () => {
             {/* Signature (Optional) */}
             <div className="pt-4 mt-4 border-t border-[#647054]">
               <p className="font-serif text-2xl ">Nitikarn</p>
-              <p className="mt-2 text-[10px] tracking-[0.14em] uppercase text-[#b6c19e]">Lead Instructor</p>
+              <p className="mt-2 text-[10px] tracking-[0.14em] uppercase text-[#b6c19e]">
+                Lead Instructor
+              </p>
             </div>
           </div>
         </div>
