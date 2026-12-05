@@ -592,52 +592,62 @@ const updateCourseController = async (
 ) => {
   try {
     const { id } = req.params as { id: string };
-    const data = req.body;
 
-    // ✅ แก้ไข 1: ดัก undefined ก่อนใช้งาน (สำคัญมาก)
-    const files = (req.files as FileDict) || {};
+    const files =
+      (req.files as {
+        [fieldname: string]: Express.Multer.File[];
+      }) || {};
 
-    const newImageFiles = files["image_course"] || [];
-
-    // ใช้ course_poster ก่อน ถ้าไม่มี ใช้รูปแรกจาก image_course
-    const newPosterFile = files["course_poster"]?.[0] ?? newImageFiles[0];
+    // ดึงรูปแรกเหมือนตอน Create
+    const coursePoster = files["course_poster"]?.[0];
+    const courseImages = files["image_course"] || [];
 
     const payload = {
-      ...data,
-      price: Number(data.price),
+      title: req.body.title,
+      description: req.body.description,
+      about: req.body.about,
+      teacherId: req.body.teacherId,
+      price: Number(req.body.price),
       discount_price:
-        data.discount_price === undefined
+        req.body.discount_price === undefined
           ? undefined
-          : Number(data.discount_price),
+          : Number(req.body.discount_price),
+
+      ...(coursePoster ? { cover_image: coursePoster.path } : {}),
+
+      ...(courseImages.length > 0
+        ? { images: courseImages.map((image) => image.path) }
+        : {}),
     };
 
-    // ให้จัดการรูปผ่านไฟล์ที่อัปโหลดเท่านั้น
-    delete payload.course_poster;
-    delete payload.image_course;
-    delete payload.cover_image;
-    delete payload.images;
+    const validateCourse = CourseYogaSchema.safeParse(payload);
 
-    if (newPosterFile) {
-      payload.cover_image = newPosterFile.path;
+    if (!validateCourse.success) {
+      sendResponse(res, {
+        success: false,
+        statusCode: StatusCodes.BAD_REQUEST,
+        message: validateCourse.error.issues
+          .map((issue) => issue.message)
+          .join(", "),
+      });
+      return;
     }
 
-    if (newImageFiles.length > 0) {
-      payload.images = newImageFiles.map((file) => file.path);
+    const checkCourse = await getCourseByIdService({ id });
+
+    if (!checkCourse) {
+      sendResponse(res, {
+        success: false,
+        statusCode: StatusCodes.NOT_FOUND,
+        message: "Course not found",
+      });
+      return;
     }
 
     const course = await updateCourseService({
       id,
-      data: payload,
+      data: validateCourse.data,
     });
-    if (!course) {
-      // Double check แต่จริงๆ ถ้าผ่าน getCourseByIdService มาแล้ว น่าจะไม่ติดตรงนี้
-      sendResponse(res, {
-        success: false,
-        statusCode: StatusCodes.NOT_FOUND,
-        message: "Update failed or Course not found",
-      });
-      return;
-    }
 
     sendResponse(res, {
       success: true,
@@ -645,9 +655,9 @@ const updateCourseController = async (
       message: "Course updated successfully",
       data: course,
     });
-    return;
-  } catch (error: Error | unknown) {
+  } catch (error: unknown) {
     console.error("Update Course Error:", error);
+
     sendResponse(res, {
       success: false,
       statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
