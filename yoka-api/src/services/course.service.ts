@@ -451,17 +451,26 @@ const updateCourseService = async ({
   id: string;
   data: CourseYogaType;
 }) => {
-  try {
-    const course = await prisma.courseYoga.update({
-      where: {
-        id,
-      },
-      data,
-    });
-    return course;
-  } catch (error) {
-    throw error;
-  }
+  return prisma.courseYoga.update({
+    where: { id },
+    data: {
+      title: data.title,
+      description: data.description,
+      about: data.about,
+      price: data.price,
+      discount_price: data.discount_price,
+
+      ...(data.teacherId
+        ? {
+            teacher: {
+              connect: {
+                id: data.teacherId,
+              },
+            },
+          }
+        : {}),
+    },
+  });
 };
 
 const getCourseRoundSessionsService = async () => {
