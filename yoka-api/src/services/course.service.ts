@@ -1,4 +1,8 @@
-import { CourseRoundType, CourseYogaType } from "../types/course.type";
+import {
+  CourseRoundType,
+  CourseYogaSchema,
+  CourseYogaType,
+} from "../types/course.type";
 import prisma from "../config/prisma";
 import { Prisma } from "@prisma/client";
 
@@ -451,24 +455,15 @@ const updateCourseService = async ({
   id: string;
   data: CourseYogaType;
 }) => {
+  const { teacherId, ...courseData } = CourseYogaSchema.parse(data);
+
   return prisma.courseYoga.update({
     where: { id },
     data: {
-      title: data.title,
-      description: data.description,
-      about: data.about,
-      price: data.price,
-      discount_price: data.discount_price,
-
-      ...(data.teacherId
-        ? {
-            teacher: {
-              connect: {
-                id: data.teacherId,
-              },
-            },
-          }
-        : {}),
+      ...courseData,
+      teacher: {
+        connect: { id: teacherId },
+      },
     },
   });
 };
