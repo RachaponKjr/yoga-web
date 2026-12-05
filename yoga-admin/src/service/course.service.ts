@@ -19,11 +19,12 @@ export const courseService = {
     return response.data;
   },
 
-  getCourseAll: async () => {
+  getCourseAll: async (page = 1) => {
+    const limit = 10;
     const response = await http.get(`/course/all`, {
       params: {
-        page: 1,
-        limit: 10,
+        offset: (page - 1) * limit,
+        limit,
       },
     });
     return response.data;

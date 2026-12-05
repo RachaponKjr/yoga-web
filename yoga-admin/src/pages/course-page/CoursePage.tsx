@@ -20,10 +20,11 @@ import RoundEdit from "./RoundEdit";
 
 const CoursePage = () => {
   const [courses, setCourses] = useState<CourseType[]>([]);
-  const getCourses = async () => {
-    const res = await courseService.getCourseAll();
-    setCourses(res.data.courses);
-  };
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [revision, setRevision] = useState(0);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const getCourses = () => setRevision(value => value + 1);
 
   const deleteCourse = async (id: string) => {
     await courseService.deleteCourse(id);
@@ -45,8 +46,23 @@ const CoursePage = () => {
   };
 
   useEffect(() => {
-    void getCourses();
-  }, []);
+    let active = true;
+    setStatus("loading");
+    courseService.getCourseAll(page).then(({ data }) => {
+      if (!active) return;
+      const lastPage = Math.max(1, data.pagination.totalPages);
+      setTotalPages(lastPage);
+      if (page > lastPage) {
+        setPage(lastPage);
+        return;
+      }
+      setCourses(data.courses);
+      setStatus("ready");
+    }).catch(() => {
+      if (active) setStatus("error");
+    });
+    return () => { active = false; };
+  }, [page, revision]);
 
   return (
     <div className="min-h-screen">
@@ -71,7 +87,17 @@ const CoursePage = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {courses.map((course: CourseType) => (
+              {status !== "ready" || courses.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="py-8 text-center text-gray-500">
+                    {status === "loading" && "กำลังโหลดคอร์ส…"}
+                    {status === "ready" && "ยังไม่มีคอร์ส"}
+                    {status === "error" && (
+                      <>โหลดคอร์สไม่สำเร็จ <button className="underline" onClick={getCourses}>ลองอีกครั้ง</button></>
+                    )}
+                  </td>
+                </tr>
+              ) : courses.map((course: CourseType) => (
                 <tr
                   key={course.id}
                   className="hover:bg-gray-50 transition duration-150"
@@ -208,10 +234,15 @@ const CoursePage = () => {
           </table>
         </div>
 
-        {/* Pagination (Optional) */}
-        <div className="px-6 py-4 border-t border-gray-200 bg-gray-50 text-right text-sm text-gray-500">
-          Showing 2 courses
-        </div>
+        <nav aria-label="เปลี่ยนหน้ารายการคอร์ส" className="flex items-center justify-end gap-3 border-t px-6 py-4 text-sm">
+          <button className="rounded border px-3 py-1 disabled:opacity-50" disabled={page <= 1 || status === "loading"} onClick={() => setPage(page - 1)}>
+            ก่อนหน้า
+          </button>
+          <span>หน้า {page} จาก {totalPages}</span>
+          <button className="rounded border px-3 py-1 disabled:opacity-50" disabled={page >= totalPages || status === "loading"} onClick={() => setPage(page + 1)}>
+            ถัดไป
+          </button>
+        </nav>
       </div>
     </div>
   );

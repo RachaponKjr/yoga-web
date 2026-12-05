@@ -81,7 +81,9 @@ export default function Hero() {
                 and find a class that feels right for you.
               </p>
               <p className="mt-4 font-serif italic">
-                See you at Baan Karuna,<br />Niti
+                See you at Baan Karuna,
+                <br />
+                Niti
               </p>
             </div>
           </div>
