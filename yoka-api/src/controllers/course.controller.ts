@@ -597,50 +597,38 @@ const updateCourseController = async (
     // ✅ แก้ไข 1: ดัก undefined ก่อนใช้งาน (สำคัญมาก)
     const files = (req.files as FileDict) || {};
 
-    // ดึงไฟล์ออกมา (ถ้าไม่มีจะเป็น undefined)
-    const newPosterFile = files["course_poster"]?.[0];
     const newImageFiles = files["image_course"] || [];
 
-    // เช็คว่ามีคอร์สอยู่จริงไหมก่อน
-    const checkCourse = await getCourseByIdService({ id });
+    // ใช้ course_poster ก่อน ถ้าไม่มี ใช้รูปแรกจาก image_course
+    const newPosterFile = files["course_poster"]?.[0] ?? newImageFiles[0];
 
-    if (!checkCourse) {
-      sendResponse(res, {
-        success: false,
-        statusCode: StatusCodes.NOT_FOUND,
-        message: "Course not found",
-      });
-      return;
-    }
-
-    // เตรียม Payload จาก Body (ข้อมูล Text)
-    const payload: any = {
+    const payload = {
       ...data,
       price: Number(data.price),
-      discount_price: Number(data.discount_price),
+      discount_price:
+        data.discount_price === undefined
+          ? undefined
+          : Number(data.discount_price),
     };
 
-    // ✅ แก้ไข 2: จัดการ Logic รูปภาพ
-    // ใส่ Logic เฉพาะเมื่อมีไฟล์ใหม่ถูกส่งมาเท่านั้น
+    // ให้จัดการรูปผ่านไฟล์ที่อัปโหลดเท่านั้น
+    delete payload.course_poster;
+    delete payload.image_course;
+    delete payload.cover_image;
+    delete payload.images;
 
     if (newPosterFile) {
-      // ⚠️ Note: ปกติเราเก็บ path หรือ url ลง DB ไม่ใช่ทั้ง Object File
-      // เช็ค Service ของคุณว่ารับค่าแบบไหน (ถ้า service รับ File object ก็ใช้ newPosterFile ได้เลย)
-      // แต่ถ้า service คาดหวัง string path ให้ใช้ .path หรือ .filename
       payload.cover_image = newPosterFile.path;
     }
-    // ถ้าไม่มีไฟล์ใหม่ ไม่ต้องทำอะไร (Prisma จะใช้ค่าเดิมที่มีใน DB เอง ไม่ต้องไปดึง checkCourse มาแปะ)
 
-    if (newImageFiles && newImageFiles.length > 0) {
-      // แปลง File[] เป็น string[] path (ถ้า Service ต้องการ path)
-      payload.images = newImageFiles.map((f) => f.path);
+    if (newImageFiles.length > 0) {
+      payload.images = newImageFiles.map((file) => file.path);
     }
 
     const course = await updateCourseService({
       id,
       data: payload,
     });
-
     if (!course) {
       // Double check แต่จริงๆ ถ้าผ่าน getCourseByIdService มาแล้ว น่าจะไม่ติดตรงนี้
       sendResponse(res, {
