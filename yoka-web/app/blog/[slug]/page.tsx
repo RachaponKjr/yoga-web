@@ -147,7 +147,7 @@ export default async function BlogDetailPage({
               priority
             />
           </div>
-          <div className="mx-auto max-w-3xl py-12 md:py-16">
+          <div className="mx-auto max-w-5xl py-12 md:py-16">
             <ArticleContent content={post.content} />
             <div className="mt-12 flex items-center gap-4 border-t border-[#dfe4d8] pt-7">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#eaf0df]">

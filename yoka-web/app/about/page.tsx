@@ -5,8 +5,10 @@ import Image from "next/image";
 
 import banner from "@/assets/images/banner/banner.png";
 
-import yoga1 from "@/assets/images/gallory/CC__2033.jpg";
-import yoga2 from "@/assets/images/gallory/CC__2048.jpg";
+// import yoga1 from "@/assets/images/gallory/CC__2033.jpg";
+// import yoga2 from "@/assets/images/gallory/CC__2048.jpg";
+import yoga2_1 from "@/assets/images/gallory/S__62406682.jpg";
+import yoga2_2 from "@/assets/images/gallory/S__62406684.jpg";
 import yoga3 from "@/assets/images/gallory/CC__2231.jpg";
 import yoga4 from "@/assets/images/gallory/CC__2244.jpg";
 import yoga5 from "@/assets/images/gallory/CC__2427.jpg";
@@ -83,7 +85,7 @@ const Page = () => {
                 {/* Main Image (ขยายเป็น 75% และชิดขวาสุด) */}
                 <div className="absolute right-0 top-0 w-[75%] aspect-3/4 rounded-md border border-[#dedfd4] overflow-hidden z-10">
                   <Image
-                    src={yoga2}
+                    src={yoga2_1}
                     alt="Yoga practice at Niti studio"
                     fill
                     className="object-cover hover:scale-[1.025] transition-transform duration-1000 motion-reduce:transform-none"
@@ -93,7 +95,7 @@ const Page = () => {
                 {/* Secondary Image (ขยายเป็น 65% และซ้อนทับให้เห็นชัดๆ) */}
                 <div className="absolute left-0 bottom-10 md:bottom-20 w-[65%] aspect-4/3 rounded-md border border-[#dedfd4] overflow-hidden border-4 border-[#f8f7f3] z-20">
                   <Image
-                    src={yoga1}
+                    src={yoga2_2}
                     alt="A class at Yoga By Niti"
                     fill
                     className="object-cover hover:scale-[1.025] transition-transform duration-1000 motion-reduce:transform-none"
@@ -178,7 +180,7 @@ const Page = () => {
           <div className="w-full aspect-video md:aspect-16/6 overflow-hidden rounded-md border border-[#dedfd4] bg-[#e9ecdf]">
             <iframe
               title="Yoga By Niti studio location in Rawai, Phuket"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.80375258081!2d98.32157788483991!3d7.791349598877547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30502f5295ff53db%3A0xda161d49bc788348!2sYoga%20by%20Niti!5e0!3m2!1sth!2sth!4v1769008361859!5m2!1sth!2sth"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4169.304858048394!2d98.3200239!3d7.7772387999999975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3050292de3a967d3%3A0x4915e36eaa268f2!2sKa-Yee%20Village%20Rawai%20Phuket!5e1!3m2!1sth!2sth!4v1796097043843!5m2!1sth!2sth"
               width="600"
               height="450"
               style={{ border: "0" }}
