@@ -5,7 +5,7 @@ export const SITE_URL = new URL(
   process.env.SITE_URL || "https://yogabyniti.com",
 ).origin;
 export const DEFAULT_DESCRIPTION =
-  "Find your balance at Yoga By Niti in Rawai, Phuket. Explore yoga classes for all levels and wholesome plant-based food at Go Vegan.";
+  "Find your balance at Yoga By Niti in Rawai, Phuket. Explore yoga classes for all levels and plan your visit to our studio.";
 export const publicPages = [
   "/",
   "/about",

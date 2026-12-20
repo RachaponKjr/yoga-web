@@ -3,17 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Leaf } from "lucide-react";
 
-export default function StudioPageLayout({ children, title, eyebrow, image, description }: {
+export default function StudioPageLayout({ children, title, eyebrow, image, imagePosition = "object-center", description }: {
   children: ReactNode;
   title: string;
   eyebrow: string;
   image: string;
+  imagePosition?: string;
   description: string;
 }) {
   return (
     <main className="min-h-screen bg-[#f8f7f3] text-[#30372c]">
       <header className="relative isolate overflow-hidden bg-[#303a2b]">
-        <Image src={image} alt="" fill priority sizes="100vw" className="object-cover object-center opacity-45" />
+        <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover opacity-45 ${imagePosition}`} />
         <div className="absolute inset-0 bg-linear-to-r from-[#273123]/85 via-[#303a2b]/45 to-[#303a2b]/15" />
         <div className="relative mx-auto max-w-[1240px] px-5 pb-14 pt-7 sm:px-7 md:pb-20">
           <Link href="/" className="inline-flex items-center gap-2 rounded-sm text-[11px] text-[#dde2d2] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7debc]"><ArrowLeft className="size-3.5" /> Home</Link>

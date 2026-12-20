@@ -13,7 +13,7 @@ const About = () => {
       title: "Find Balance & Inner Peace.",
       description:
         "In a world overflowing with stress and unrest, we offer a refuge where you can nourish your mind, body, and spirit, allowing you to find equilibrium and the freedom to be your most authentic self. Our suite of wellness services, including Hypnotherapy, Yoga, Psychology, and Remedial Massage, are carefully tailored to meet your unique needs and aspirations.",
-      image: banner.src,
+      image: "/image/R52_9796.webp",
       style: "left",
     },
     {
@@ -21,7 +21,7 @@ const About = () => {
       title: "Empowering your Present.",
       description:
         "Our approach centres on nurturing your mindfulness practice, emphasising living in the present and focusing on what lies within your control. We go beyond traditional wellness services by equipping you with the skills, tools, and knowledge needed to foster positive changes and sustainable wellbeing in your life.",
-      image: banner2.src,
+      image: "/image/R52_0517.webp",
       style: "top-[20%]",
     },
     {
@@ -29,7 +29,7 @@ const About = () => {
       title: "Building Community.",
       description:
         "At Alasana®, we believe in the transformative power of community, empathy, and support. We are committed to fostering a nurturing and inclusive space where like-minded individuals can come together to share, learn, and grow. Here, you can forge meaningful connections and receive the encouragement and understanding needed to navigate your wellbeing journey.",
-      image: banner3.src,
+      image: "/image/KK5_4953.webp",
     },
   ];
 
@@ -41,7 +41,9 @@ const About = () => {
           <h2 className="text-4xl md:text-6xl font-serif font-normal tracking-[-0.025em] leading-tight text-[#30372c]">
             About Niti Studio
           </h2>
-          <span className="text-[10px] uppercase tracking-[0.22em] text-[#737b62]">Yoga Wellness</span>
+          <span className="text-[10px] uppercase tracking-[0.22em] text-[#737b62]">
+            Yoga Wellness
+          </span>
         </div>
 
         {/* Grid 3 Columns */}

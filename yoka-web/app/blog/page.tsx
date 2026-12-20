@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ArrowLeft,
-  ArrowRight,
-  Search,
-  BookOpen,
-} from "lucide-react";
-import { blogService, blogDate, blogImageUrl } from "@/service/blog.service";
-import BlogCover from "@/components/blog/blog-cover";
-import BookingBanner from "../_components/booking-banner";
+import { ArrowLeft, ArrowRight, Search, BookOpen } from "lucide-react";
+import { blogService } from "@/service/blog.service";
+import StudioPageLayout from "@/components/layout/studio-page-layout";
+import ArticleGrid from "@/components/blog/article-grid";
+import journal from "@/assets/images/banner/journal.webp";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({
@@ -71,101 +66,66 @@ export default async function BlogPage({
   const pageUrl = (value: number) =>
     `/blog?${new URLSearchParams({ page: String(value), ...(search ? { search } : {}) })}`;
   return (
-    <main className="min-h-[70vh] bg-[#fafaf6] pb-20 text-[#233528]">
-      <header className="relative overflow-hidden border-b border-[#dce3d3] bg-[#eaf0e3] px-6 py-16 md:py-24">
-        <div className="relative mx-auto max-w-6xl"><p className="text-sm font-medium tracking-[0.24em] text-[#586b49]">THE YOGA BY NITI JOURNAL</p><h1 className="mt-5 max-w-3xl text-4xl font-medium leading-tight tracking-tight md:text-6xl">A little inspiration.<br /><span className="text-[#65764f]">A more balanced life.</span></h1><p className="mt-6 max-w-xl text-base leading-8 text-[#526349]">Thoughtful stories on yoga, mindful living, and finding time for yourself. Take a breath, find a story, and grow with us.</p><span className="mt-8 inline-block rounded-full border border-[#b9c6aa] px-4 py-2 text-sm">YOGA · WELLBEING · EVERYDAY RITUALS</span></div>
-      </header>
-      <section className="mx-auto max-w-6xl px-6 pt-12">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="mb-2 text-xs tracking-[0.2em] text-[#7b866e]">
-              READ · BREATHE · GROW
+    <StudioPageLayout
+      eyebrow="YOGA BY NITI · RAWAI, PHUKET"
+      title="Our journal."
+      image={journal.src}
+      description="Stories from our studio in Rawai, practical tips for your first class and ideas for bringing yoga into everyday life."
+    >
+      <section aria-labelledby="journal-heading">
+        <div className="mb-9 flex flex-wrap items-end justify-between gap-6 border-b border-[#dedfd4] pb-6">
+          <div className="min-w-0 flex-1 basis-64">
+            <p className="mb-3 text-[10px] tracking-[0.22em] text-[#626e50]">
+              {result.pagination.total} {result.pagination.total === 1 ? "ARTICLE" : "ARTICLES"}
             </p>
-            <h2 className="text-2xl font-medium">
-              {search ? `Search results for “${search}”` : "Latest articles"}
+            <h2
+              id="journal-heading"
+              className="font-serif text-3xl tracking-tight wrap-anywhere sm:text-4xl"
+            >
+              {search ? `Results for “${search}”` : "Latest articles"}
             </h2>
-            <p className="mt-2 text-sm text-[#7b866e]">
-              {result.pagination.total} Stories for a brighter day
-            </p>
           </div>
           <form
             action="/blog"
-            className="flex w-full items-center rounded-full border border-[#d9e0d0] bg-white p-1.5 sm:w-80"
+            role="search"
+            className="flex w-full items-center rounded-full border border-[#cdd2c1] bg-white/60 p-1 focus-within:ring-2 focus-within:ring-[#798765] sm:w-80"
           >
             <label htmlFor="search-blog" className="sr-only">
               Search articles
             </label>
             <input
+              key={search}
               id="search-blog"
+              type="search"
               name="search"
               defaultValue={search}
               maxLength={100}
-              placeholder="Find a story that inspires you…"
-              className="min-w-0 flex-1 rounded-full bg-transparent px-4 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              placeholder="Search articles"
+              className="min-w-0 flex-1 bg-transparent px-4 py-2 text-base outline-none placeholder:text-[#69725f] sm:text-sm"
             />
             <button
               aria-label="Search"
-              className="rounded-full bg-[#3d552f] p-3 text-white"
+              className="rounded-full bg-[#48533b] p-3 text-white transition-colors hover:bg-[#303c26]"
             >
-              <Search size={18} />
+              <Search size={17} aria-hidden="true" />
             </button>
           </form>
         </div>
         {result.data.length ? (
-          <div className="grid gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {result.data.map((post, index) => (
-              <article key={post.id} className="group overflow-hidden rounded-3xl border border-[#e0e5d8] bg-white p-3 transition-shadow hover:shadow-lg">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="block rounded-3xl outline-offset-4"
-                >
-                  <div className="overflow-hidden rounded-3xl">
-                    <BlogCover
-                      src={
-                        post.coverImage
-                          ? blogImageUrl(post.coverImage)
-                          : undefined
-                      }
-                      title={post.coverAlt || post.title}
-                      priority={index === 0}
-                    />
-                  </div>
-                  <div className="px-3 pb-4 pt-5">
-                    <p className="mb-3 text-xs tracking-wide text-[#839175]">
-                      WELLNESS JOURNAL <span className="mx-2">·</span>
-                      <time dateTime={post.publishedAt || undefined}>
-                        {blogDate(post.publishedAt)}
-                      </time>
-                    </p>
-                    <p className="mb-2 text-sm text-[#526349]">{post.views.toLocaleString()} views</p>
-                    <h3 className="break-words text-xl font-medium leading-relaxed transition-colors group-hover:text-[#718452]">
-                      {post.title}
-                    </h3>
-                    <p className="mt-3 line-clamp-3 text-sm leading-7 text-[#78816f]">
-                      {post.excerpt}
-                    </p>
-                    <span className="mt-5 inline-flex items-center gap-2 border-b border-[#becab0] pb-1 text-sm font-medium">
-                      Read the story
-                      <ArrowUpRight size={17} />
-                    </span>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
+          <ArticleGrid posts={result.data} />
         ) : (
-          <div className="rounded-3xl border border-dashed border-[#cbd5bf] px-6 py-20 text-center">
+          <div className="rounded-md bg-[#eef0e7] px-6 py-16 text-center">
             <BookOpen
               className="mx-auto mb-5 text-[#91a17f]"
               size={36}
               strokeWidth={1.3}
             />
-            <h3 className="text-xl">
+            <h3 className="font-serif text-3xl">
               {search
                 ? "No matching stories found"
                 : "New stories are on their way"}
             </h3>
-            <p className="mt-3 text-sm text-[#78816f]">
+            <p className="mt-3 text-sm text-[#5c6255]">
               {search
                 ? "Try a different search or explore all articles"
                 : "Come back soon for stories and inspiration from Yoga By Niti"}
@@ -183,12 +143,12 @@ export default async function BlogPage({
         {result.pagination.pages > 1 && (
           <nav
             aria-label="Article pages"
-            className="mt-14 flex items-center justify-center gap-6 text-sm"
+            className="mt-14 flex flex-wrap items-center justify-center gap-3 text-xs sm:gap-6 sm:text-sm"
           >
             {page > 1 && (
               <Link
                 href={pageUrl(page - 1)}
-                className="flex items-center gap-2 rounded-full border px-4 py-3"
+                className="flex items-center gap-2 rounded-full border border-[#cdd2c1] px-3 py-3 hover:bg-[#eef0e7] sm:px-4"
               >
                 <ArrowLeft size={16} />
                 Previous
@@ -200,7 +160,7 @@ export default async function BlogPage({
             {page < result.pagination.pages && (
               <Link
                 href={pageUrl(page + 1)}
-                className="flex items-center gap-2 rounded-full border px-4 py-3"
+                className="flex items-center gap-2 rounded-full border border-[#cdd2c1] px-3 py-3 hover:bg-[#eef0e7] sm:px-4"
               >
                 Next
                 <ArrowRight size={16} />
@@ -209,6 +169,6 @@ export default async function BlogPage({
           </nav>
         )}
       </section>
-    </main>
+    </StudioPageLayout>
   );
 }

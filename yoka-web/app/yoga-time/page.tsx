@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Calendar from "@/components/layout/calendar";
 import StudioPageLayout from "@/components/layout/studio-page-layout";
-import calendarBanner from "@/assets/images/banner/calender_banner.png";
+import calendarBanner from "@/assets/images/banner/timetable.webp";
 
 export const metadata = pageMetadata({
   title: "Yoga Class Timetable",

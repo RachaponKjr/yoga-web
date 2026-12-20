@@ -5,57 +5,59 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, ArrowRight, ChevronDown, Leaf } from "lucide-react";
-import HeroVideo from "./hero-video";
-import yogaBanner from "@/assets/images/CC__2175.jpg";
+import Image from "next/image";
+import yogaBanner from "@/assets/images/banner/home.webp";
 import Link from "next/link";
 
 export default function Hero() {
   const [expanded, setExpanded] = useState(false);
   const story = useRef<HTMLDivElement>(null);
-  const { contextSafe } = useGSAP({ scope: story });
-  const toggleStory = contextSafe(() => {
-    const open = !expanded;
-    setExpanded(open);
-    gsap.to(story.current, {
-      height: open ? "auto" : "2.7rem",
-      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? 0
-        : 0.45,
-      ease: "power2.inOut",
-      overwrite: true,
-    });
-  });
+  useGSAP(
+    () => {
+      gsap.to(story.current, {
+        height: expanded ? "auto" : 0,
+        duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? 0
+          : 0.45,
+        ease: "power2.inOut",
+        overwrite: true,
+      });
+    },
+    { scope: story, dependencies: [expanded] },
+  );
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate flex  md:min-h-[calc(100svh-88px)] w-full flex-col overflow-hidden bg-white text-[#30372c]"
+      className="relative isolate flex min-h-[calc(100svh-88px)] w-full flex-col overflow-hidden bg-[#253021] text-[#fffdf2]"
     >
-      <HeroVideo poster={yogaBanner.src} />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-linear-to-r from-white/80 via-white/60 to-white/20 md:from-white/95 md:via-white/60 md:to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-white/80 to-transparent"
-      />
+      <div className="pointer-events-none absolute inset-0">
+        <Image
+          src={yogaBanner}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[70%_35%] md:object-[62%_35%]"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-[#142013]/80 via-[#192316]/60 to-[#182114]/30 md:from-[#172113]/90 md:via-[#192316]/75 md:via-50% md:to-transparent md:to-80%" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#141d12]/80 via-[#141d12]/35 to-transparent md:via-transparent md:via-35%" />
+      </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] grow items-center px-6 py-14 sm:px-10 lg:px-12 lg:py-20">
-        <div className="w-full md:max-w-5xl">
-          <p className="mb-8 flex items-center gap-3 text-[9px] font-medium tracking-[0.24em] text-[#58634a] sm:mb-10 sm:text-sm">
-            <span className="h-px w-9 bg-[#8c9778]" /> Welcome to Baan Karuna{" "}
-            {/* <span className="text-[#8c9778]">/</span> RAWAI, PHUKET */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] grow items-center px-6 py-10 sm:px-10 md:py-14 lg:px-12 lg:py-20">
+        <div className="w-full md:max-w-[62%]">
+          <p className="mb-5 flex items-center gap-3 text-[9px] font-medium tracking-[0.24em] text-[#f0f1e5] sm:mb-10 sm:text-sm">
+            <span className="h-px w-9 bg-[#c6d4ad]" /> Welcome to Baan Karuna
           </p>
           <h1
             id="hero-heading"
-            className="font-serif text-[clamp(3.5rem,7vw,5rem)] font-normal leading-[0.98] tracking-[-0.05em]"
+            className="text-balance font-serif text-[clamp(2.125rem,11vw,2.75rem)] md:text-[clamp(2.75rem,5.6vw,5rem)] font-normal leading-[0.98] tracking-[-0.05em]"
           >
             Yoga, Reformer Pilates & sound healing
             <br />
-            <span className="italic text-[#647153]">in Rawai, Phuket</span>
+            <span className="italic text-[#d5e4b8]">in Rawai, Phuket</span>
           </h1>
-          <p className="mt-3   max-w-full text-sm leading-[1.9] text-[#58634a] sm:mt-4 sm:max-w-2xl sm:text-base">
+          <p className="mt-3 max-w-full text-sm leading-[1.9] text-[#f0f1e5] sm:mt-4 sm:max-w-2xl sm:text-base">
             Set beneath leafy trees in Rawai, Baan Karuna is a wooden house I’ve
             made into a home for Yoga by Niti. I wanted to create a place where
             you can slow down, enjoy moving your body, and feel welcome from the
@@ -65,9 +67,9 @@ export default function Hero() {
             id="hero-story"
             ref={story}
             aria-hidden={!expanded}
-            className={`h-[2.7rem] max-w-2xl overflow-hidden motion-safe:transition-[filter] ${expanded ? "" : "blur-[1.5px] [mask-image:linear-gradient(to_bottom,black_25%,transparent)]"}`}
+            className="h-0 max-w-2xl overflow-hidden"
           >
-            <div className="my-2 border-l border-[#8c9778] pl-5 text-sm leading-[1.9] text-[#48533b] sm:text-base">
+            <div className="my-2 border-l border-[#c6d4ad]/70 pl-5 text-sm leading-[1.9] text-[#f0f1e5] sm:text-base">
               <p className="mt-3">
                 Join me upstairs in our yoga shala to stretch, breathe, and
                 unwind, or come downstairs for a small-group Reformer Pilates
@@ -91,8 +93,8 @@ export default function Hero() {
             type="button"
             aria-expanded={expanded}
             aria-controls="hero-story"
-            onClick={toggleStory}
-            className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#48533b] hover:underline"
+            onClick={() => setExpanded((open) => !open)}
+            className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#f0f1e5] hover:underline"
           >
             {expanded ? "Read less" : "Read more"}
             <ChevronDown
@@ -104,7 +106,7 @@ export default function Hero() {
             <Button
               asChild
               size="lg"
-              className="h-13 gap-8 flex-1 md:flex-none rounded-sm bg-[#48533b] px-6 text-xs font-normal tracking-wide text-[#fffef5] shadow-none hover:bg-[#303c26] sm:px-7"
+              className="h-13 flex-1 gap-2 min-[370px]:gap-3 rounded-sm bg-[#d5e4b8] px-2 min-[370px]:px-3 text-xs font-medium tracking-wide text-[#273123] shadow-none hover:bg-[#e5efcf] sm:gap-8 sm:px-7 md:flex-none"
             >
               <Link href="/yoga-time">
                 Find your class{" "}
@@ -115,7 +117,7 @@ export default function Hero() {
               asChild
               variant="outline"
               size="lg"
-              className="h-13 gap-5 flex-1 md:flex-none rounded-sm border-[#aab69a]/70 bg-white/55 px-6 text-xs font-normal tracking-wide text-[#48533b] shadow-none hover:bg-white sm:px-7"
+              className="h-13 flex-1 gap-2 min-[370px]:gap-3 rounded-sm border-[#f0f1e5]/65 bg-[#142013]/30 px-2 min-[370px]:px-3 text-xs font-normal tracking-wide text-[#fffdf2] shadow-none hover:bg-[#142013]/60 hover:text-[#fffdf2] sm:gap-5 sm:px-7 md:flex-none"
             >
               <Link href="/signup">
                 Join the studio{" "}
@@ -127,7 +129,7 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pb-6 sm:px-10 sm:pb-8 lg:px-12">
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-[#738061]/25 pt-5 text-[#58634a]">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-[#f0f1e5]/30 pt-5 text-[#f0f1e5]">
           <div className="flex items-center gap-3">
             <Leaf className="size-5" strokeWidth={1} aria-hidden="true" />
             <span className="font-serif text-lg italic">
@@ -139,7 +141,7 @@ export default function Hero() {
               01 <span className="ml-2">MOVE MINDFULLY</span>
             </span>
             <span>
-              02 <span className="ml-2">EAT WELL</span>
+              02 <span className="ml-2">BREATHE DEEPLY</span>
             </span>
             <span>
               03 <span className="ml-2">FEEL CONNECTED</span>

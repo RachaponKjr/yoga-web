@@ -3,7 +3,7 @@ import StudioPageLayout from "@/components/layout/studio-page-layout";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import type { UserInfoType } from "@/types/auth.type";
-import instructorBanner from "@/assets/images/banner/lnstructors_banner.png";
+import instructorBanner from "@/assets/images/banner/instructors.webp";
 import Image from "next/image";
 import { Mail, Leaf, Facebook, Instagram, Twitter, ArrowUpRight } from "lucide-react";
 
@@ -11,7 +11,7 @@ type Instructor = { id: string; role: string; email: string; userInfo: UserInfoT
 
 export default function InstructorsPage({ instructors }: { instructors: Instructor[] }) {
   return (
-    <StudioPageLayout image={instructorBanner.src} title="Meet our instructors." eyebrow="THE PEOPLE BEHIND YOUR PRACTICE" description="Dedicated professionals ready to guide your practice with expertise and compassion.">
+    <StudioPageLayout image={instructorBanner.src} imagePosition="object-[center_20%]" title="Meet our instructors." eyebrow="THE PEOPLE BEHIND YOUR PRACTICE" description="Dedicated professionals ready to guide your practice with expertise and compassion.">
       <div className="mb-9 flex flex-wrap items-end justify-between gap-4 border-b border-[#dedfd4] pb-6">
         <div><p className="mb-3 text-[9px] tracking-[0.22em] text-[#737b62]">YOUR GUIDES TO BALANCE</p><h2 className="text-xl font-normal text-[#454d39] sm:text-2xl">Meet your instructors</h2></div>
         <p className="text-xs text-[#737b62]">Select an instructor to explore their story and experience</p>

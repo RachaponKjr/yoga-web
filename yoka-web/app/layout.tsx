@@ -22,9 +22,6 @@ const geistMono = Geist_Mono({
 
 const SEO_TITLE = "Yoga in Rawai, Phuket | Yoga By Niti";
 
-const SEO_DESCRIPTION =
-  "Join yoga classes in Rawai, Phuket at Yoga By Niti. Explore classes for beginners and experienced practitioners, plus wholesome food from our kitchen.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
@@ -33,7 +30,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
 
-  description: SEO_DESCRIPTION,
+  description: DEFAULT_DESCRIPTION,
 
   keywords: [
     "Yoga By Niti",
@@ -53,7 +50,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_GB",
     title: SEO_TITLE,
-    description: SEO_DESCRIPTION,
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: "/opengraph-image",
@@ -65,7 +62,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: SEO_TITLE,
-    description: SEO_DESCRIPTION,
+    description: DEFAULT_DESCRIPTION,
     images: ["/opengraph-image"],
   },
 

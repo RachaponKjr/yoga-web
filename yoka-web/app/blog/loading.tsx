@@ -1,3 +1,20 @@
 export default function Loading() {
-  return <main aria-busy="true" aria-label="Loading articles" className="mx-auto min-h-[60vh] max-w-6xl space-y-8 px-6 py-20"><div className="h-10 w-64 animate-pulse rounded-xl bg-[#e9ecdf]" /><div className="h-5 max-w-lg animate-pulse rounded bg-[#e9ecdf]" /><div className="grid gap-6 md:grid-cols-3">{[1, 2, 3].map(item => <div key={item} className="aspect-[4/3] animate-pulse rounded-3xl bg-[#e9ecdf]" />)}</div><p role="status" className="text-sm text-gray-500">Loading stories…</p></main>;
+  return (
+    <main
+      aria-busy="true"
+      aria-label="Loading articles"
+      className="min-h-[70vh] bg-[#f8f7f3]"
+    >
+      <div className="mx-auto max-w-[1240px] px-5 py-12 sm:px-7 md:py-16">
+        <p role="status" className="font-serif text-3xl text-[#48533b]">
+          Loading stories…
+        </p>
+        <div className="mt-9 grid gap-8 border-t border-[#dedfd4] pt-8 motion-safe:animate-pulse md:grid-cols-2">
+          {[1, 2].map((item) => (
+            <div key={item} className="aspect-[16/10] rounded-md bg-[#e9ecdf]" />
+          ))}
+        </div>
+      </div>
+    </main>
+  );
 }

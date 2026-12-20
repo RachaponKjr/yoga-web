@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Yoga By Niti — Yoga Studio & Wholesome Kitchen in Rawai, Phuket";
+  "Yoga By Niti — Yoga Studio in Rawai, Phuket";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -53,7 +53,7 @@ export default function OpenGraphImage() {
           color: "#737b62",
         }}
       >
-        Yoga Studio & Wholesome Kitchen
+        Yoga Studio
       </div>
     </div>,
     size,

@@ -1,11 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Icon } from "@iconify/react";
-import yoga2 from "@/assets/images/yoga/CC2082.jpg";
 import Image from "next/image";
 import Link from "next/link";
 
 const StepService = () => {
-  // ปรับแก้ข้อมูล Features ให้มีเรื่องอาหารคลีน (Restaurant)
   const features = [
     {
       icon: "mdi:yoga", // คงเดิม
@@ -13,9 +11,9 @@ const StepService = () => {
       desc: "Practice with certified instructors passionate about your growth.",
     },
     {
-      icon: "mdi:food-apple-outline", // เปลี่ยนไอคอนเป็นอาหาร/สุขภาพ
-      title: "Wholesome Dining",
-      desc: "Refuel with chef-crafted clean food after your practice.",
+      icon: "mdi:account-group-outline",
+      title: "All Levels Welcome",
+      desc: "Join us for your first class or return to a familiar practice.",
     },
     {
       icon: "mdi:spa-outline", // เปลี่ยนเป็น Spa/Relax
@@ -25,7 +23,7 @@ const StepService = () => {
     {
       icon: "mdi:all-inclusive", // Infinity loop สื่อถึงความยั่งยืน
       title: "Sustainable Habits",
-      desc: "Build a balanced lifestyle of mindful movement and eating.",
+      desc: "Build a regular practice that fits your daily life.",
     },
   ];
 
@@ -40,7 +38,7 @@ const StepService = () => {
               {/* กรอบรูปทรง Arch (โค้งบน) */}
               <div className="relative w-full h-full rounded-t-[10rem] rounded-b-md overflow-hidden z-10 border border-[#d7dccb]">
                 <Image
-                  src={yoga2}
+                  src={"/image/KK5_4965.webp"}
                   alt="Yoga Practice at Niti"
                   fill
                   className="object-cover object-center hover:scale-[1.025] transition-transform duration-1000 ease-out motion-reduce:transform-none"
@@ -77,7 +75,7 @@ const StepService = () => {
                     {/* เปลี่ยนข้อความในวงกลม */}
                     <text className="text-[11px] uppercase font-normal tracking-widest fill-[#737f5f]">
                       <textPath href="#curve">
-                        • Yoga by Niti • Eat Well •
+                        • Yoga by Niti • Breathe •
                       </textPath>
                     </text>
                   </svg>
@@ -113,17 +111,16 @@ const StepService = () => {
                 Harmonize Your <br />
                 <span className="relative inline-block">
                   <span className="relative z-10 italic text-[#7d8867]">
-                    Movement & Nutrition.
+                    Movement & Breath.
                   </span>
                   {/* ขีดเส้นใต้แบบปากกาไฮไลท์ */}
                   <span className="absolute bottom-2 left-0 w-[40%] md:w-full h-px bg-[#bfc8ae] z-0"></span>
                 </span>
               </h2>
               <p className="text-sm md:text-base text-[#73766b] leading-[1.9] max-w-xl">
-                We believe true wellness comes from within. Experience the
-                perfect synergy of expert-led yoga classes and a kitchen
-                dedicated to serving fresh, organic clean food to fuel your
-                body.
+                Let your breath set the rhythm of your practice. Our teachers
+                guide you through each pose and give you time to pause,
+                adjust and find your balance.
               </p>
             </div>
 
