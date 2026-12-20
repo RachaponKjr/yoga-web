@@ -16,7 +16,7 @@ const Story = () => {
               {/* ใส่รูปจริงตรงนี้แทน div สีเทา */}
               <div className="w-full h-full bg-neutral-200 relative">
                 <Image
-                  src={"/image/KK5_4883.webp"}
+                  src={"/image/KK5_4922.webp"}
                   alt="Nitikarn, yoga instructor at Yoga By Niti"
                   fill
                   className="object-cover object-top"
